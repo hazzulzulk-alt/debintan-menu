@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>deBintan Villa — Digital Menu</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter, Playfair Display, Lora & Kaushan Script -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Kaushan+Script&family=Lora:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        forest: {
+                            950: '#0a1610',
+                            900: '#0f2017',
+                            800: '#152b20',
+                            700: '#1e3a2c',
+                            600: '#274c39',
+                        },
+                        gold: {
+                            300: '#f3d078',
+                            400: '#e5b94c',
+                            500: '#d4a337',
+                        },
+                        sunset: {
+                            400: '#f08a4b',
+                            500: '#df7334',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar for horizontal category tabs */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        body {
+            background-color: #0a1610;
+            color: #f4f1ea;
+        }
+        .glass-card {
+            background: rgba(21, 43, 32, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(229, 185, 76, 0.14);
+        }
+        .glass-card:hover {
+            border-color: rgba(229, 185, 76, 0.35);
+        }
+        .fade-in {
+            animation: fadeIn 0.28s ease-out forwards;
+        }
+        /* 1. deCliff Cafe: Topographic Contour Lines + Soft Ambient Glow */
+        .bg-theme-cafe {
+            background-color: #0d1d15;
+            background-image:
+                radial-gradient(circle at 92% 8%, rgba(229, 185, 76, 0.14), transparent 42%),
+                radial-gradient(circle at 82% 18%, rgba(223, 115, 52, 0.09), transparent 36%),
+                radial-gradient(circle at 50% 52%, rgba(20, 83, 56, 0.32), transparent 60%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cg fill='none' stroke='%23e5b94c' stroke-opacity='0.085' stroke-width='1.1'%3E%3Cpath d='M-40 80 C 40 20, 120 140, 220 70 S 360 10, 440 80'/%3E%3Cpath d='M-40 120 C 50 55, 130 175, 230 105 S 365 45, 440 120'/%3E%3Cpath d='M-40 165 C 60 100, 145 215, 245 145 S 370 90, 440 165'/%3E%3Cpath d='M-40 215 C 70 155, 160 265, 260 195 S 375 140, 440 215'/%3E%3Cpath d='M-40 270 C 80 210, 175 320, 275 250 S 380 195, 440 270'/%3E%3Cpath d='M-40 325 C 90 270, 185 375, 285 305 S 385 250, 440 325'/%3E%3Cpath d='M80 40 C 140 10, 210 50, 190 100 C 170 150, 90 140, 60 95 C 40 65, 50 55, 80 40 Z'/%3E%3Cpath d='M100 58 C 135 40, 175 65, 162 94 C 150 122, 102 118, 86 92 C 76 76, 82 67, 100 58 Z'/%3E%3Cpath d='M280 240 C 330 210, 390 250, 375 305 C 360 355, 285 360, 250 315 C 225 282, 245 260, 280 240 Z'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 100% 100%, 100% 100%, 100% 100%, 360px 360px;
+            background-attachment: local;
+        }
+        /* 2. Breakfast Menu: Minimalist Tropical Botanical Line-Art (edges only) */
+        .bg-theme-breakfast {
+            background-color: #0e1e16;
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(229, 185, 76, 0.10), transparent 50%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='680' viewBox='0 0 420 680'%3E%3Cg fill='none' stroke='%239dc1a8' stroke-opacity='0.11' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Left palm/fern frond --%3E%3Cpath d='M-10 210 Q 55 150 95 70'/%3E%3Cpath d='M12 185 Q 30 150 18 125'/%3E%3Cpath d='M28 168 Q 52 145 48 118'/%3E%3Cpath d='M46 148 Q 74 130 74 102'/%3E%3Cpath d='M64 125 Q 90 112 94 86'/%3E%3Cpath d='M22 178 Q 52 180 70 164'/%3E%3Cpath d='M40 158 Q 70 162 88 148'/%3E%3C!-- Right monstera silhouette --%3E%3Cpath d='M430 430 C 375 415 340 455 345 505 C 350 545 385 570 430 560' stroke='%23e5b94c' stroke-opacity='0.10'/%3E%3Cpath d='M430 485 Q 385 485 352 505' stroke='%23e5b94c' stroke-opacity='0.10'/%3E%3Cpath d='M390 432 Q 382 455 394 468' stroke='%23e5b94c' stroke-opacity='0.10'/%3E%3Cpath d='M365 458 Q 375 478 362 490' stroke='%23e5b94c' stroke-opacity='0.10'/%3E%3C!-- Bottom left subtle leaf --%3E%3Cpath d='M-15 620 Q 45 565 78 510' stroke='%23e5b94c' stroke-opacity='0.09'/%3E%3Cpath d='M12 595 Q 25 560 15 538' stroke='%23e5b94c' stroke-opacity='0.09'/%3E%3Cpath d='M34 574 Q 62 558 66 530' stroke='%23e5b94c' stroke-opacity='0.09'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 100% 100%, 100% auto;
+            background-repeat: no-repeat, repeat-y;
+        }
+        /* 3. Activity Menu: Fine Grain Paper Texture + Deep Forest to Warm Moss Gradient */
+        .bg-theme-activity {
+            background-color: #112217;
+            background-image:
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.065'/%3E%3C/svg%3E"),
+                linear-gradient(165deg, #0b1911 0%, #152b1f 45%, #233822 100%);
+            background-size: 180px 180px, 100% 100%;
+            background-repeat: repeat, no-repeat;
+        }
+        .bg-theme-activity .glass-card {
+            background: rgba(25, 48, 34, 0.58);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(229, 185, 76, 0.22);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        }
+        /* Soft corner accent for photo frames */
+        .photo-frame {
+            background: linear-gradient(135deg, rgba(21, 43, 32, 0.95), rgba(10, 22, 16, 0.95));
+            border: 1px solid rgba(229, 185, 76, 0.28);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex justify-center bg-forest-950">
+
+    <!-- Mobile-first centered app container -->
+    <div id="app" class="w-full max-w-md min-h-[100dvh] bg-forest-900 shadow-2xl relative flex flex-col border-x border-forest-700/40">
+
+        <!-- ==================== HOME VIEW ==================== -->
+        <div id="view-home" class="flex-1 flex flex-col justify-between px-4 py-4 min-h-[100dvh] fade-in relative overflow-hidden bg-theme-cafe">
+            <!-- Background Photo (tanpa blur) -->
+            <img src="WhatsApp Image 2026-10-31 at 00.14.472_2.jpeg" alt="Pemandangan deBintan Villa" class="absolute inset-0 w-full h-full object-cover object-center z-0" onerror="this.style.display='none';">
+            <!-- Subtle dark gradient overlay so text remains readable without blurring the photo -->
+            <div class="absolute inset-0 bg-gradient-to-b from-forest-950/75 via-forest-950/35 to-forest-950/85 z-0 pointer-events-none"></div>
+
+            <!-- Subtle decorative line border frame inside home -->
+            <div class="absolute inset-2.5 border border-gold-400/15 rounded-3xl pointer-events-none z-[1]"></div>
+
+            <!-- Top Header & Brand -->
+            <div class="pt-3 text-center relative z-10">
+                <!-- Logo deBintan Villa (gunakan file 'Logo deBintan Villa.PNG' di folder yang sama) -->
+                <div class="w-32 h-22 mx-auto mb-2 rounded-2xl bg-white/95 backdrop-blur-sm border border-gold-400/40 flex items-center justify-center shadow-xl p-1.5" style="height: 5.5rem;">
+                    <img src="Logo deBintan Villa.PNG" alt="Logo deBintan Villa" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <svg viewBox="0 0 240 165" class="w-full h-full hidden" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="sunGradHome" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#f28123" />
+                                <stop offset="55%" stop-color="#f7b267" />
+                                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                            </linearGradient>
+                        </defs>
+                        <!-- Half Sun Dome -->
+                        <path d="M52 102 A 68 68 0 0 1 188 102 Z" fill="url(#sunGradHome)" />
+                        <!-- Glowing Yellow Sun -->
+                        <circle cx="96" cy="54" r="13" fill="#fff280" />
+                        <!-- Two Orange Hill Lines -->
+                        <path d="M54 102 Q 82 68 118 100" stroke="#e67e22" stroke-width="4.5" stroke-linecap="round" />
+                        <path d="M98 98 Q 134 52 186 102" stroke="#e67e22" stroke-width="4.5" stroke-linecap="round" />
+                        <!-- Typography matching original logo -->
+                        <text x="34" y="114" font-family="Lora, serif" font-weight="600" font-size="22" fill="#0e9e4c">de</text>
+                        <text x="20" y="148" font-family="Lora, serif" font-weight="600" font-size="34" fill="#0e9e4c" letter-spacing="-0.5">Bintan</text>
+                        <text x="128" y="150" font-family="Kaushan Script, cursive" font-size="40" fill="#0e9e4c">Villa</text>
+                    </svg>
+                </div>
+                <p class="text-[10px] uppercase tracking-[0.26em] text-gold-400/90 font-medium mb-0.5">Welcome to</p>
+                <h1 class="font-serif text-2xl font-semibold text-white tracking-wide">deBintan Villa</h1>
+                <p class="text-[11px] text-stone-300/80 mt-1 max-w-[260px] mx-auto leading-snug">
+                    Jl. Lintas Barat Km. 34, Gunung Bintan,<br>Kepulauan Riau
+                </p>
+
+                <!-- Language Toggle -->
+                <div class="mt-3 inline-flex items-center gap-1 p-1 rounded-full bg-forest-800 border border-gold-400/20">
+                    <button onclick="setLanguage('id')" id="lang-btn-id" class="px-3 py-1 rounded-full text-[11px] font-medium transition-all bg-gold-400 text-forest-950">
+                        Bahasa
+                    </button>
+                    <button onclick="setLanguage('en')" id="lang-btn-en" class="px-3 py-1 rounded-full text-[11px] font-medium transition-all text-stone-300 hover:text-white">
+                        English
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Navigation Cards -->
+            <div class="my-4 space-y-2.5 relative z-10">
+                <p id="lbl-select-menu" class="text-[10px] uppercase tracking-[0.2em] text-stone-300 font-medium px-1">
+                    Pilih Menu
+                </p>
+
+                <!-- 1. deCliff Cafe -->
+                <button onclick="openSection('cafe')" class="w-full text-left glass-card rounded-2xl p-3 flex items-center gap-3.5 transition-all active:scale-[0.98] group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-forest-600 to-forest-700 border border-gold-400/25 flex items-center justify-center shrink-0 text-gold-300 group-hover:text-sunset-400 transition-colors">
+                        <i data-lucide="utensils-crossed" class="w-5 h-5"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded-full text-[9px] font-semibold bg-gold-400/15 text-gold-300 border border-gold-400/25">
+                                All Day
+                            </span>
+                        </div>
+                        <h2 class="text-sm font-semibold text-white mt-0.5">deCliff Cafe</h2>
+                        <p id="desc-cafe" class="text-[11px] text-stone-300/80 truncate">
+                            Steak, pasta, pizza, kopi, mocktail & bar
+                        </p>
+                    </div>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-gold-400/70 group-hover:translate-x-0.5 transition-transform"></i>
+                </button>
+
+                <!-- 2. Breakfast Menu -->
+                <button onclick="openSection('breakfast')" class="w-full text-left glass-card rounded-2xl p-3 flex items-center gap-3.5 transition-all active:scale-[0.98] group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sunset-500/20 to-gold-400/20 border border-sunset-400/30 flex items-center justify-center shrink-0 text-sunset-400">
+                        <i data-lucide="coffee" class="w-5 h-5"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded-full text-[9px] font-semibold bg-sunset-500/15 text-sunset-400 border border-sunset-400/25">
+                                A La Carte
+                            </span>
+                        </div>
+                        <h2 class="text-sm font-semibold text-white mt-0.5">Breakfast Menu</h2>
+                        <p id="desc-breakfast" class="text-[11px] text-stone-300/80 truncate">
+                            Hidangan pagi Indonesia & Western
+                        </p>
+                    </div>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-gold-400/70 group-hover:translate-x-0.5 transition-transform"></i>
+                </button>
+
+                <!-- 3. Activities -->
+                <button onclick="openSection('activity')" class="w-full text-left glass-card rounded-2xl p-3 flex items-center gap-3.5 transition-all active:scale-[0.98] group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-forest-700 to-forest-800 border border-gold-400/20 flex items-center justify-center shrink-0 text-gold-400">
+                        <i data-lucide="compass" class="w-5 h-5"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded-full text-[9px] font-semibold bg-gold-400/15 text-gold-300 border border-gold-400/25">
+                                Experiences
+                            </span>
+                        </div>
+                        <h2 class="text-sm font-semibold text-white mt-0.5">Menu Activity</h2>
+                        <p id="desc-activity" class="text-[11px] text-stone-300/80 truncate">
+                            Panduan aktivitas & pengalaman di deBintan
+                        </p>
+                    </div>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-gold-400/70 group-hover:translate-x-0.5 transition-transform"></i>
+                </button>
+            </div>
+
+            <!-- Footer Info & Social Media -->
+            <div class="text-center pb-1.5 relative z-10 space-y-2">
+                <p id="lbl-home-footer" class="text-[10px] text-stone-300/90 leading-snug">
+                    Buka Setiap Hari 10:00 – 22:00 • Harga belum termasuk pajak & service
+                </p>
+                <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 pt-2 border-t border-gold-400/20 text-[10px] text-stone-200">
+                    <a href="https://www.debintan.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1 hover:text-gold-300 transition">
+                        <i data-lucide="globe" class="w-3 h-3 text-gold-400"></i>
+                        <span>www.debintan.com</span>
+                    </a>
+                    <a href="https://www.instagram.com/debintanvilla" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1 hover:text-gold-300 transition">
+                        <i data-lucide="instagram" class="w-3 h-3 text-gold-400"></i>
+                        <span>@debintanvilla</span>
+                    </a>
+                    <a href="https://www.tiktok.com/@debintan_villa" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1 hover:text-gold-300 transition">
+                        <svg class="w-3 h-3 text-gold-400 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298-.002.595.042.88.13V9.4a6.33 6.33 0 0 0-1-.08A6.34 6.34 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                        </svg>
+                        <span>@debintan_villa</span>
+                    </a>
+                    <a href="https://wa.me/6282160260505" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1 hover:text-gold-300 transition">
+                        <i data-lucide="phone" class="w-3 h-3 text-gold-400"></i>
+                        <span>+62 821-6026-0505</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== MENU VIEW (deCliff Cafe / Breakfast / Activity) ==================== -->
+        <div id="view-menu" class="hidden flex-1 flex-col min-h-[100dvh] fade-in relative">
+            <!-- Sticky Header -->
+            <header class="sticky top-0 z-30 bg-forest-950/90 backdrop-blur-md border-b border-gold-400/15 px-4 pt-3 pb-3 space-y-2.5">
+                <div class="flex items-center justify-between gap-2.5">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <button onclick="goHome()" aria-label="Kembali ke Beranda" class="w-9 h-9 rounded-full bg-forest-800 border border-gold-400/25 flex items-center justify-center text-stone-200 hover:text-gold-300 active:scale-95 transition shrink-0">
+                            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                        </button>
+                        <!-- Logo deBintan Villa on every menu page -->
+                        <div class="w-11 h-9 rounded-xl bg-white/95 border border-gold-400/35 flex items-center justify-center p-0.5 shrink-0 shadow-sm">
+                            <img src="Logo deBintan Villa.PNG" alt="deBintan Villa" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <svg viewBox="0 0 240 165" class="w-full h-full hidden" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="sunGradHeader" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="#f28123" />
+                                        <stop offset="55%" stop-color="#f7b267" />
+                                        <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                                    </linearGradient>
+                                </defs>
+                                <path d="M52 102 A 68 68 0 0 1 188 102 Z" fill="url(#sunGradHeader)" />
+                                <circle cx="96" cy="54" r="13" fill="#fff280" />
+                                <path d="M54 102 Q 82 68 118 100" stroke="#e67e22" stroke-width="4.5" stroke-linecap="round" />
+                                <path d="M98 98 Q 134 52 186 102" stroke="#e67e22" stroke-width="4.5" stroke-linecap="round" />
+                                <text x="34" y="114" font-family="Lora, serif" font-weight="600" font-size="22" fill="#0e9e4c">de</text>
+                                <text x="20" y="148" font-family="Lora, serif" font-weight="600" font-size="34" fill="#0e9e4c" letter-spacing="-0.5">Bintan</text>
+                                <text x="128" y="150" font-family="Kaushan Script, cursive" font-size="40" fill="#0e9e4c">Villa</text>
+                            </svg>
+                        </div>
+                        <div class="min-w-0">
+                            <h2 id="menu-title" class="font-serif text-base font-semibold text-white truncate leading-tight">deCliff Cafe</h2>
+                            <p id="menu-subtitle" class="text-[10px] text-gold-300/90 truncate">Makanan, Kopi, Mocktail & Bar</p>
+                        </div>
+                    </div>
+                    <button onclick="toggleLanguage()" id="lang-pill" class="px-2.5 py-1 rounded-full bg-forest-800 border border-gold-400/30 text-[11px] font-semibold text-gold-300 active:scale-95 transition shrink-0">
+                        ID
+                    </button>
+                </div>
+
+                <!-- Search Input -->
+                <div class="relative">
+                    <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input
+                        id="search-input"
+                        type="text"
+                        oninput="renderMenuItems()"
+                        placeholder="Cari menu, bahan, atau minuman..."
+                        class="w-full pl-9 pr-3 py-2 rounded-xl bg-forest-800/90 border border-forest-700 focus:border-gold-400/50 focus:outline-none text-xs text-white placeholder:text-stone-400"
+                    >
+                </div>
+
+                <!-- Category Tabs -->
+                <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+                    <!-- Rendered dynamically -->
+                </div>
+            </header>
+
+            <!-- Menu Items Container -->
+            <main id="menu-content" class="flex-1 px-4 py-4 space-y-5 pb-32">
+                <!-- Rendered dynamically -->
+            </main>
+
+            <!-- Sticky Bottom Bar (Waiter Note & Social Media Footer) -->
+            <footer class="sticky bottom-0 z-30 bg-forest-950/95 backdrop-blur-md border-t border-gold-400/20 px-4 pt-2.5 pb-3 space-y-2.5">
+                <!-- Active Waiter Note Bar -->
+                <div id="note-bar" class="hidden">
+                    <button onclick="openNoteModal()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-gold-500 via-gold-400 to-sunset-400 text-forest-950 font-semibold text-xs flex items-center justify-between shadow-lg active:scale-[0.98] transition">
+                        <span class="flex items-center gap-2">
+                            <span id="note-count" class="w-5 h-5 rounded-full bg-forest-950 text-gold-300 text-[11px] font-bold flex items-center justify-center">0</span>
+                            <span id="lbl-show-note">Lihat Catatan untuk Waiter</span>
+                        </span>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Empty Helper Text -->
+                <p id="empty-footer-bar" class="text-center text-[10px] text-stone-400">
+                    Ketuk <span class="text-gold-300 font-semibold">+</span> untuk mencatat pilihan &amp; tunjukkan ke waiter kami
+                </p>
+
+                <!-- Social Media Footer -->
+                <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 pt-2 border-t border-forest-800 text-[10px] text-stone-300">
+                    <a href="https://www.debintan.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1 hover:text-gold-300 transition">
+                        <i data-lucide="globe" class="w-3 h-3 text-gold-400"></i>
+                        <span>www.debintan.com</span>
+                    </a>
+                    <a href="https://www.instagram.com/debintanvilla" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1 hover:text-gold-300 transition">
+                        <i data-lucide="instagram" class="w-3 h-3 text-gold-400"></i>
+                        <span>@debintanvilla</span>
+                    </a>
+                    <a href="https://www.tiktok.com/@debintan_villa" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1 hover:text-gold-300 transition">
+                        <svg class="w-3 h-3 text-gold-400 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298-.002.595.042.88.13V9.4a6.33 6.33 0 0 0-1-.08A6.34 6.34 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                        </svg>
+                        <span>@debintan_villa</span>
+                    </a>
+                    <a href="https://wa.me/6282160260505" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1 hover:text-gold-300 transition">
+                        <i data-lucide="phone" class="w-3 h-3 text-gold-400"></i>
+                        <span>+62 821-6026-0505</span>
+                    </a>
+                </div>
+            </footer>
+        </div>
+
+        <!-- ==================== WAITER NOTE MODAL ==================== -->
+        <div id="note-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm fade-in">
+            <div class="w-full max-w-md bg-forest-900 border-t sm:border border-gold-400/30 rounded-t-3xl sm:rounded-3xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+                <!-- Modal Header -->
+                <div class="flex items-center justify-between px-5 py-4 border-b border-gold-400/15 bg-forest-950/80">
+                    <div>
+                        <h3 class="font-serif text-lg font-semibold text-white">Catatan untuk Waiter</h3>
+                        <p class="text-[11px] text-gold-300/80">Tunjukkan daftar ini saat memesan</p>
+                    </div>
+                    <button onclick="closeNoteModal()" aria-label="Tutup" class="w-8 h-8 rounded-full bg-forest-800 border border-gold-400/20 flex items-center justify-center text-stone-300 hover:text-white active:scale-95 transition">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Modal Body (Scrollable List) -->
+                <div id="note-items-list" class="flex-1 overflow-y-auto p-4 space-y-2.5">
+                    <!-- Rendered dynamically -->
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="p-4 border-t border-gold-400/15 bg-forest-950/90 space-y-3">
+                    <div class="flex items-center justify-between px-1">
+                        <span class="text-xs text-stone-300">Estimasi Total <span class="text-[10px] text-stone-400">(excl. tax & service)</span></span>
+                        <span id="note-total-price" class="text-base font-bold text-gold-300">IDR 0</span>
+                    </div>
+                    <div class="flex gap-2.5">
+                        <button onclick="clearNotes()" class="px-4 py-2.5 rounded-xl bg-forest-800 border border-forest-700 text-xs font-medium text-stone-300 hover:text-white active:scale-95 transition">
+                            Hapus Semua
+                        </button>
+                        <button onclick="closeNoteModal()" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 via-gold-400 to-sunset-400 text-forest-950 font-semibold text-xs active:scale-95 transition">
+                            Tambah Menu Lain
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // ==================== DATA MENU LENGKAP ====================
+        const MENU_DATA = {
+            cafe: {
+                title: 'deCliff Cafe',
+                subtitle: { id: 'Makanan, Kopi, Mocktail & Bar', en: 'Food, Coffee, Mocktails & Bar' },
+                categories: [
+                    { id: 'all', label: { id: 'Semua', en: 'All' } },
+                    { id: 'appetizer', label: { id: 'Appetizer & Soup', en: 'Appetizer & Soup' } },
+                    { id: 'mains', label: { id: 'Steak, Pasta & Pizza', en: 'Steak, Pasta & Pizza' } },
+                    { id: 'burger', label: { id: 'Burger, Rice & Noodle', en: 'Burger, Rice & Noodle' } },
+                    { id: 'snacks', label: { id: 'Snack & Dessert', en: 'Snack & Dessert' } },
+                    { id: 'coffee', label: { id: 'Kopi & Teh', en: 'Coffee & Tea' } },
+                    { id: 'mocktails', label: { id: 'Mocktail & Shake', en: 'Mocktail & Shake' } },
+                    { id: 'bar', label: { id: 'Bar & Spirits (21+)', en: 'Bar & Spirits (21+)' } },
+                ],
+                items: [
+                    // Appetizer
+                    { id: 'c1', cat: 'appetizer', section: 'Appetizer', name: 'deBintan Villa Salad', price: 60000, desc: 'Local lettuce, parmesan cheese, caesar dressing, smoked beef, blackpepper crushed, tomato cherry, fried garlic, bread croutons.' },
+                    { id: 'c2', cat: 'appetizer', section: 'Appetizer', name: 'Garden Salad', price: 45000, desc: 'Iceberg lettuce, local lettuce, onion, tomato cherry, corn kernel, cucumber, carrot.' },
+                    { id: 'c3', cat: 'appetizer', section: 'Appetizer', name: 'Spiced Prawn Salad', price: 65000, desc: 'Prawn, iceberg lettuce, red paprika, lemon, dijon mustard, mayonnaise, leek, white vinegar, egg, shallot, capers, garlic.' },
+                    { id: 'c4', cat: 'appetizer', section: 'Appetizer', name: 'Smoked Salmon with Creamy Mustard', price: 75000, desc: 'Salmon fillets, iceberg lettuce, red paprika, lemon, dijon mustard, mayonnaise, leek, egg, shallot, capers, garlic.' },
+
+                    // Soup
+                    { id: 'c5', cat: 'appetizer', section: 'Soup', name: 'Cream of Pumpkin Soup', price: 40000, desc: 'Pumpkin, butter, onion, carrot, potato, parmesan cheese, bread croutons, smoked beef, garlic.' },
+                    { id: 'c6', cat: 'appetizer', section: 'Soup', name: 'Cream of Chicken and Mushroom', price: 40000, desc: 'Chicken, onion, leek, carrot, mushroom, garlic, cream, smoked beef, cheese, bread croutons, parsley.' },
+                    { id: 'c7', cat: 'appetizer', section: 'Soup', name: 'Prawn Bisque', price: 45000, desc: 'Prawn, tomato paste, butter, shallot, carrot, celery leaf, garlic, bay leaf, tomato, cooking cream, bread croutons.' },
+
+                    // Steak with Sauce
+                    { id: 'c8', cat: 'mains', section: 'Steak with Sauce', note: 'Pilihan saus: Black Pepper / Mushroom / BBQ / Cream Lemon Butter / Pesto', name: 'Chicken Chop', price: 90000, desc: 'Chicken leg boneless, carrot, baby corn, string beans, french fries, garlic, BBQ sauce.' },
+                    { id: 'c9', cat: 'mains', section: 'Steak with Sauce', name: 'Striploin Steak (US)', price: 145000, desc: 'Striploin select US, carrot, baby corn, string beans, tomato, french fries, garlic.' },
+                    { id: 'c10', cat: 'mains', section: 'Steak with Sauce', name: 'Rib Eye Steak (NZ)', price: 145000, desc: 'Rib eye NZ, carrot, baby corn, string beans, tomato, french fries, garlic.' },
+                    { id: 'c11', cat: 'mains', section: 'Steak with Sauce', name: 'Salmon Steak', price: 155000, desc: 'Salmon steak, carrot, mix vegetables, baby corn, lemon juice, tomato, french fries, garlic.' },
+                    { id: 'c12', cat: 'mains', section: 'Steak with Sauce', name: 'Tenderloin Steak (NZ)', price: 195000, desc: 'Tenderloin NZ, carrot, baby corn, string beans, tomato, french fries, garlic.' },
+
+                    // Pasta
+                    { id: 'c13', cat: 'mains', section: 'Pasta', name: 'Spaghetti Aglio E Olio', price: 65000, desc: 'Mussels, chili flake, garlic, parsley, olive oil.' },
+                    { id: 'c14', cat: 'mains', section: 'Pasta', name: 'Spaghetti Carbonara', price: 75000, desc: 'Button mushroom, smoked beef, cooking cream, onion, butter, tomato, garlic, egg.' },
+                    { id: 'c15', cat: 'mains', section: 'Pasta', name: 'Spaghetti Bolognese', price: 85000, desc: 'Bolognese sauce, garlic.' },
+                    { id: 'c16', cat: 'mains', section: 'Pasta', name: 'Spaghetti Marinara', price: 85000, desc: 'Tomato sauce, prawn, cuttlefish, fish ball, onion, butter, garlic.' },
+                    { id: 'c17', cat: 'mains', section: 'Pasta', name: 'Spaghetti Pesto', price: 115000, desc: 'Pesto sauce, prawn, olive oil.' },
+
+                    // Pizza
+                    { id: 'c18', cat: 'mains', section: 'Pizza', name: 'Pizza Margherita', price: 75000, desc: 'Tomato sauce, cheese, oregano, tomato sliced.' },
+                    { id: 'c19', cat: 'mains', section: 'Pizza', name: 'Sweet Chili Chicken Pizza', price: 90000, desc: 'Cheese, sweet chili sauce, mozzarella.' },
+                    { id: 'c20', cat: 'mains', section: 'Pizza', name: 'Pizza Supreme Beef', price: 105000, desc: 'Tomato sauce, cheese, beef pepperoni, beef sausage, mix capsicum, onion.' },
+                    { id: 'c21', cat: 'mains', section: 'Pizza', name: 'Pizza Hawaiian', price: 115000, desc: 'Tomato sauce, mozzarella cheese, smoked beef, chicken slice, pineapple sliced.' },
+                    { id: 'c22', cat: 'mains', section: 'Pizza', name: 'Pizza Frutti de Mare', price: 125000, desc: 'Tomato sauce, mozzarella cheese, oregano, prawn, cuttlefish, cuttlefish ball, mix capsicum, onion.' },
+                    { id: 'c23', cat: 'mains', section: 'Pizza', name: 'Pizza Bolognese', price: 125000, desc: 'Mozzarella cheese, bolognese sauce.' },
+
+                    // Burger, Rice & Noodle
+                    { id: 'c24', cat: 'burger', section: 'Burger', name: 'Chicken Burger', price: 75000, desc: 'Chicken leg, french fries, tomato red, lettuce, onion, mayonnaise, cheese melted, egg.' },
+                    { id: 'c25', cat: 'burger', section: 'Burger', name: 'Beef Burger', price: 85000, desc: 'Beef patty, french fries, tomato, lettuce, onion, mayonnaise, cheese melted, egg.' },
+                    { id: 'c26', cat: 'burger', section: 'Rice', name: 'Chicken Donburi', price: 70000, desc: 'Chicken leg, steam rice, egg, dashi sauce, leek, sesame seed roasted, sweet soy sauce.' },
+                    { id: 'c27', cat: 'burger', section: 'Rice', name: 'Rice Bowl Beef', price: 80000, desc: 'Beef short plate, onion, steam rice, sesame seed roasted, leek, egg.' },
+                    { id: 'c28', cat: 'burger', section: 'Signature Noodle', name: 'deCliff Noodle', price: 55000, badge: 'SIGNATURE', desc: 'Stick noodle, chicken breast, egg, chili oil & chicken oil, sweet soy sauce.' },
+
+                    // Snack & Bites
+                    { id: 'c29', cat: 'snacks', section: 'Snack & Bites', name: 'Onion Ring', price: 40000 },
+                    { id: 'c30', cat: 'snacks', section: 'Snack & Bites', name: 'French Fries', price: 40000 },
+                    { id: 'c31', cat: 'snacks', section: 'Snack & Bites', name: 'Vegetable Samosa', price: 45000 },
+                    { id: 'c32', cat: 'snacks', section: 'Snack & Bites', name: 'Chicken Spring Roll', price: 50000 },
+                    { id: 'c33', cat: 'snacks', section: 'Snack & Bites', name: 'deCliff Sandwich', price: 50000 },
+                    { id: 'c34', cat: 'snacks', section: 'Snack & Bites', name: 'Chicken Wing', price: 60000 },
+                    { id: 'c35', cat: 'snacks', section: 'Snack & Bites', name: 'Nachos Bolognese', price: 60000 },
+                    { id: 'c36', cat: 'snacks', section: 'Snack & Bites', name: 'Chicken Karaage', price: 60000 },
+                    { id: 'c37', cat: 'snacks', section: 'Snack & Bites', name: 'Fish & Chip', price: 65000 },
+                    { id: 'c_new1', cat: 'snacks', section: 'Snack & Bites', name: 'Spiced Calamari', price: 60000, desc: 'Cumi goreng bumbu rempah khas deCliff disajikan hangat.' },
+
+                    // Dessert
+                    { id: 'c38', cat: 'snacks', section: 'Dessert', name: 'Ice Cream Choco Vanilla', price: 35000 },
+                    { id: 'c39', cat: 'snacks', section: 'Dessert', name: 'Banana Fritter', price: 45000 },
+                    { id: 'c40', cat: 'snacks', section: 'Dessert', name: 'deCliff Cassava', price: 45000 },
+                    { id: 'c41', cat: 'snacks', section: 'Dessert', name: 'Creme Brulee', price: 45000 },
+                    { id: 'c42', cat: 'snacks', section: 'Dessert', name: 'Brownies', price: 55000 },
+
+                    // Ice Coffee (Non Alcohol)
+                    { id: 'c43', cat: 'coffee', section: 'Ice Coffee (Non Alcohol)', name: 'Ice Americano', price: 40000 },
+                    { id: 'c44', cat: 'coffee', section: 'Ice Coffee (Non Alcohol)', name: 'Ice Latte', price: 45000 },
+                    { id: 'c45', cat: 'coffee', section: 'Ice Coffee (Non Alcohol)', name: 'Ice Cappuccino', price: 45000 },
+                    { id: 'c46', cat: 'coffee', section: 'Ice Coffee (Non Alcohol)', name: 'Ice Coffee Pandan', price: 45000 },
+                    { id: 'c47', cat: 'coffee', section: 'Ice Coffee (Non Alcohol)', name: 'Ice Coffee Caramel', price: 50000 },
+                    { id: 'c48', cat: 'coffee', section: 'Ice Coffee (Non Alcohol)', name: 'Ice Coffee Vanilla', price: 50000 },
+                    { id: 'c49', cat: 'coffee', section: 'Ice Coffee (Non Alcohol)', name: 'Ice Coffee Hazelnut', price: 50000 },
+                    { id: 'c50', cat: 'coffee', section: 'Ice Coffee (Non Alcohol)', name: 'Ice Coffee Banana', price: 50000 },
+                    { id: 'c51', cat: 'coffee', section: 'Ice Coffee (Non Alcohol)', name: 'Ice Coffee Palm Sugar', price: 50000 },
+                    { id: 'c52', cat: 'coffee', section: 'Ice Coffee (Non Alcohol)', name: 'Ice Macchiato', price: 50000 },
+                    { id: 'c53', cat: 'coffee', section: 'Ice Coffee (Non Alcohol)', name: 'Ice Coffee Mung Bean', price: 50000 },
+                    { id: 'c54', cat: 'coffee', section: 'Ice Coffee (Non Alcohol)', name: 'Ice Coffee Butterscotch', price: 50000 },
+                    { id: 'c_promo1', cat: 'coffee', section: 'Ice Coffee (Non Alcohol)', name: 'Ice Coffee Pandan with Soy Milk', price: 40000, desc: 'Kopi pandan signature dengan susu kedelai lembut.' },
+
+                    // Cold Tea
+                    { id: 'c55', cat: 'coffee', section: 'Cold Tea', name: 'Iced Lychee Tea', price: 35000 },
+                    { id: 'c56', cat: 'coffee', section: 'Cold Tea', name: 'Ice Lemon Tea', price: 35000 },
+                    { id: 'c57', cat: 'coffee', section: 'Cold Tea', name: 'Ice Peach Tea', price: 35000 },
+                    { id: 'c58', cat: 'coffee', section: 'Cold Tea', name: 'Ice Blackcurrant', price: 35000 },
+                    { id: 'c59', cat: 'coffee', section: 'Cold Tea', name: 'Ice Apple Tea', price: 35000 },
+                    { id: 'c60', cat: 'coffee', section: 'Cold Tea', name: 'Ice Milk Thai Tea', price: 35000 },
+                    { id: 'c61', cat: 'coffee', section: 'Cold Tea', name: 'Ice Green Thai Tea', price: 35000 },
+                    { id: 'c62', cat: 'coffee', section: 'Cold Tea', name: 'Ice Mint Tea', price: 35000 },
+                    { id: 'c63', cat: 'coffee', section: 'Cold Tea', name: 'Ice Raspberry Tea', price: 35000 },
+
+                    // Hot Drink
+                    { id: 'c64', cat: 'coffee', section: 'Hot Drink', name: 'Americano / Espresso', price: 30000 },
+                    { id: 'c65', cat: 'coffee', section: 'Hot Drink', name: 'Camomile / English Breakfast / Earl Grey Tea', price: 30000 },
+                    { id: 'c66', cat: 'coffee', section: 'Hot Drink', name: 'Jasmine Tea / Lemon Tea / Sunfresh Lime', price: 30000 },
+                    { id: 'c67', cat: 'coffee', section: 'Hot Drink', name: 'Hot Matcha / Chocolate', price: 35000 },
+                    { id: 'c68', cat: 'coffee', section: 'Hot Drink', name: 'Hot Latte / Cappuccino', price: 35000 },
+                    { id: 'c69', cat: 'coffee', section: 'Hot Drink', name: 'Caramel Macchiato', price: 45000 },
+
+                    // Mocktails
+                    { id: 'c70', cat: 'mocktails', section: 'Mingle Mocktails', name: 'deCliff Squash', price: 47000, desc: 'Honeydew, passion fruit, longan.' },
+                    { id: 'c71', cat: 'mocktails', section: 'Mingle Mocktails', name: 'deLove Sunset', price: 47000, desc: 'Guava, orange, longan.' },
+                    { id: 'c72', cat: 'mocktails', section: 'Mingle Mocktails', name: 'Ice Lychee Longan', price: 47000, desc: 'Blue curacao, lychee, longan.' },
+                    { id: 'c73', cat: 'mocktails', section: 'Mingle Mocktails', name: 'Lime Mojito', price: 47000, desc: 'Lime, mint, simple syrup, longan.' },
+                    { id: 'c74', cat: 'mocktails', section: 'Mingle Mocktails', name: 'Maple Apple', price: 47000, desc: 'Apple, mint, pineapple, longan.' },
+                    { id: 'c75', cat: 'mocktails', section: 'Mingle Mocktails', name: 'deBlue Ocean', price: 47000, desc: 'Mango, blue curacao, yakult.' },
+                    { id: 'c76', cat: 'mocktails', section: 'Mingle Mocktails', name: 'Red Hawaii Crystal', price: 47000, desc: 'Pineapple, strawberry, yakult.' },
+                    { id: 'c77', cat: 'mocktails', section: 'Mingle Mocktails', name: 'deGreen Tropical', price: 47000, desc: 'Honeydew, lime, yakult.' },
+                    { id: 'c78', cat: 'mocktails', section: 'Mingle Mocktails', name: 'deRed Virgin', price: 47000, desc: 'Strawberry, lime, yakult.' },
+                    { id: 'c79', cat: 'mocktails', section: 'Mingle Mocktails', name: 'deBintan Sunrise', price: 47000, desc: 'Orange, lime, yakult.' },
+
+                    // Milkshake & Smoothie
+                    { id: 'c80', cat: 'mocktails', section: 'Milkshake', name: 'Cookies / Choco / Matcha Milkshake', price: 51000 },
+                    { id: 'c81', cat: 'mocktails', section: 'Milkshake', name: 'Taro / Red Velvet / Vanilla Milkshake', price: 51000 },
+                    { id: 'c82', cat: 'mocktails', section: 'Smoothie', name: 'Mango / Mix Berry / Pineapple Smoothies', price: 58000 },
+                    { id: 'c83', cat: 'mocktails', section: 'Smoothie', name: 'Guava / Avocado / Dragon Fruit Smoothies', price: 58000 },
+
+                    // Soft Drink
+                    { id: 'c84', cat: 'mocktails', section: 'Soft Drink', name: 'Mineral Water 660ml', price: 15000 },
+                    { id: 'c85', cat: 'mocktails', section: 'Soft Drink', name: 'Coke / Fanta / Sprite / Soda Water', price: 25000 },
+                    { id: 'c86', cat: 'mocktails', section: 'Soft Drink', name: 'Tonic Water', price: 30000 },
+                    { id: 'c87', cat: 'mocktails', section: 'Soft Drink', name: 'Red Bull', price: 35000 },
+
+                    // Bar, Beer, Spirits & Wine (21+)
+                    { id: 'c88', cat: 'bar', section: 'Beergarita (21+)', name: 'deCliff Samba / Tango / Sexy Belle / Emerald', price: 95000, desc: 'Fruit flavor, mint, lime, yakult, radler beer.' },
+                    { id: 'c89', cat: 'bar', section: 'Beer (21+)', name: 'Heineken / Bintang Radler / Bintang 330ml', price: 60000 },
+                    { id: 'c90', cat: 'bar', section: 'Beer (21+)', name: 'Bintang Pilsener 620ml', price: 95000 },
+                    { id: 'c91', cat: 'bar', section: 'Cocktails (21+)', name: 'Gin Tonic / Bacardi Cola', price: 85000 },
+                    { id: 'c92', cat: 'bar', section: 'Cocktails (21+)', name: 'Mimosa Sunrise / Margarita', price: 90000 },
+                    { id: 'c93', cat: 'bar', section: 'Cocktails (21+)', name: 'Tropical / Frose / Emerald', price: 95000 },
+                    { id: 'c94', cat: 'bar', section: 'Cocktails (21+)', name: 'Gin Mojito', price: 100000 },
+                    { id: 'c95', cat: 'bar', section: 'Cocktails (21+)', name: 'Lychee Sky', price: 110000 },
+                    { id: 'c96', cat: 'bar', section: 'Cocktails (21+)', name: 'deBlue / deCliff Iced Tea', price: 120000 },
+                    { id: 'c97', cat: 'bar', section: 'Whisky, Spirits & Wine (21+)', name: 'Black Label Whisky', price: 200000, desc: 'Per glass • Botol tersedia IDR 1.505.000' },
+                    { id: 'c98', cat: 'bar', section: 'Whisky, Spirits & Wine (21+)', name: 'Vodka Grey Goose', price: 190000, desc: 'Per glass • Botol tersedia IDR 1.805.000' },
+                    { id: 'c99', cat: 'bar', section: 'Whisky, Spirits & Wine (21+)', name: 'Jameson / Jim Beam', price: 140000, desc: 'Per glass • Botol tersedia IDR 1.305.000' },
+                    { id: 'c100', cat: 'bar', section: 'Whisky, Spirits & Wine (21+)', name: 'Red Label', price: 130000, desc: 'Per glass • Botol tersedia IDR 1.205.000' },
+                    { id: 'c101', cat: 'bar', section: 'Whisky, Spirits & Wine (21+)', name: 'Bacardi / Gordon Dry', price: 110000, desc: 'Per glass (Gordon Dry IDR 105.000)' },
+                    { id: 'c102', cat: 'bar', section: 'Whisky, Spirits & Wine (21+)', name: 'Jose Cuervo Tequila', price: 120000, desc: 'Per glass • Botol IDR 1.105.000' },
+                    { id: 'c103', cat: 'bar', section: 'Whisky, Spirits & Wine (21+)', name: 'Jagermeister (35ml + Red Bull)', price: 104000, desc: 'NETT price' },
+                    { id: 'c104', cat: 'bar', section: 'Whisky, Spirits & Wine (21+)', name: 'Fine Winery (White / Red / Rose)', price: 120000, desc: 'Per glass • Botol 750ml IDR 800.000' },
+                    { id: 'c105', cat: 'bar', section: 'Korean Spirit (21+)', name: 'Soju (Original / Lychee / Peach / Strawberry / Mojito Mint)', price: 205000 },
+                ]
+            },
+            breakfast: {
+                title: 'Breakfast Menu',
+                subtitle: { id: 'Pilihan Sarapan A La Carte', en: 'A La Carte Morning Selection' },
+                categories: [
+                    { id: 'all', label: { id: 'Semua', en: 'All' } },
+                    { id: 'indonesian', label: { id: 'Indonesian Food', en: 'Indonesian Food' } },
+                    { id: 'western', label: { id: 'Western Food', en: 'Western Food' } },
+                    { id: 'drinks', label: { id: 'Minuman Pagi', en: 'Morning Drinks' } },
+                ],
+                items: [
+                    { id: 'b1', cat: 'indonesian', section: 'Indonesian Food', name: 'Fried Rice / Nasi Goreng', price: null, desc: { id: 'Nasi goreng khas Indonesia disajikan dengan telur mata sapi, sate ayam, kerupuk, dan sayuran segar.', en: 'Traditional Indonesian fried rice served with fried egg, chicken satay, crackers, and fresh vegetables.' } },
+                    { id: 'b2', cat: 'indonesian', section: 'Indonesian Food', name: 'Fried Noodle / Mie Goreng', price: null, desc: { id: 'Mie goreng yang dimasak dengan sayuran, telur, dan ayam, disajikan dengan kerupuk.', en: 'Stir-fried noodles with vegetables, egg, and chicken, served with crackers.' } },
+                    { id: 'b3', cat: 'indonesian', section: 'Indonesian Food', name: 'Fried Bee Hoon / Bihun Goreng', price: null, desc: { id: 'Bihun goreng yang dimasak dengan sayuran, telur, dan ayam, disajikan dengan kerupuk.', en: 'Stir-fried rice vermicelli with vegetables, egg, and chicken, served with crackers.' } },
+                    { id: 'b4', cat: 'western', section: 'Western Food', name: 'Omelette / Telur Dadar', price: null, desc: { id: 'Telur segar yang dimasak dengan pilihan keju, jamur, bawang bombai, dan tomat.', en: 'Fresh eggs cooked with your choice of cheese, mushroom, onion, and tomato.' } },
+                    { id: 'b5', cat: 'western', section: 'Western Food', name: 'Scrambled Eggs / Telur Orak-Arik', price: null, desc: { id: 'Telur orak-arik yang lembut dan creamy, disajikan dengan roti panggang dan mentega.', en: 'Soft and creamy scrambled eggs served with toast and butter.' } },
+                    { id: 'b6', cat: 'western', section: 'Western Food', name: 'Sunny Side Up / Telur Mata Sapi', price: null, desc: { id: 'Telur mata sapi yang digoreng satu sisi dengan kuning telur yang masih lembut.', en: 'Fried egg cooked on one side, with a soft, runny yolk.' } },
+                    { id: 'b7', cat: 'drinks', section: 'Morning Drinks', name: 'Coffee or Tea / Kopi atau Teh', price: null, desc: { id: 'Pilihan kopi seduh atau teh hangat.', en: 'Choice of freshly brewed coffee or hot tea.' } },
+                    { id: 'b8', cat: 'drinks', section: 'Morning Drinks', name: 'Fresh Milk / Susu Segar', price: null, desc: { id: 'Susu segar yang disajikan dingin atau hangat.', en: 'Fresh milk served chilled or warm.' } },
+                ]
+            },
+            activity: {
+                title: 'Menu Activity',
+                subtitle: { id: 'Pengalaman & Aktivitas di deBintan Villa', en: 'Experiences & Activities at deBintan Villa' },
+                categories: [
+                    { id: 'all', label: { id: 'Semua', en: 'All' } },
+                    { id: 'outdoor', label: { id: 'Outdoor & Adventure', en: 'Outdoor & Adventure' } },
+                    { id: 'nature', label: { id: 'Nature & Trekking', en: 'Nature & Trekking' } },
+                    { id: 'relax', label: { id: 'Leisure & Family', en: 'Leisure & Family' } },
+                ],
+                items: [
+                    { id: 'a1', cat: 'outdoor', section: 'Outdoor & Adventure', name: 'Flying Fox / Zipline', price: null, badge: 'POPULAR', desc: { id: 'Nikmati sensasi meluncur di atas hutan hijau dengan pemandangan Gunung Bintan yang menawan.', en: 'Experience gliding above the lush forest with stunning Mount Bintan views.' } },
+                    { id: 'a2', cat: 'outdoor', section: 'Outdoor & Adventure', name: 'Archery / Panahan', price: null, desc: { id: 'Latih fokus dan ketepatan Anda di area panahan outdoor yang aman dan seru.', en: 'Practice your focus and accuracy at our safe and fun outdoor archery range.' } },
+                    { id: 'a3', cat: 'outdoor', section: 'Outdoor & Adventure', name: 'ATV Jungle Ride', price: null, desc: { id: 'Jelajahi jalur menantang di sekitar perbukitan dan hutan tropis deBintan.', en: 'Explore exciting trails around the hills and tropical forest of deBintan.' } },
+                    { id: 'a4', cat: 'nature', section: 'Nature & Trekking', name: 'Mount Bintan Jungle Trekking', price: null, badge: 'SIGNATURE', desc: { id: 'Pendakian ringan ditemani pemandu menuju puncak Gunung Bintan dan air terjun.', en: 'Guided light trekking to Mount Bintan peak and hidden waterfall.' } },
+                    { id: 'a5', cat: 'nature', section: 'Nature & Trekking', name: 'Sunrise / Sunset Cliff View', price: null, desc: { id: 'Momen terbaik menikmati pemandangan matahari terbit dan terbenam dari dek tebing.', en: 'The best moment to enjoy sunrise and sunset views from the cliffside deck.' } },
+                    { id: 'a6', cat: 'relax', section: 'Leisure & Family', name: 'BBQ Night Experience', price: null, desc: { id: 'Makan malam santai bersama keluarga atau teman dengan paket panggangan spesial.', en: 'Relaxing evening dining with family or friends featuring our special grill setup.' } },
+                    { id: 'a7', cat: 'relax', section: 'Leisure & Family', name: 'Cycling Around Village', price: null, desc: { id: 'Bersepeda santai menikmati udara segar pedesaan sekitar Bintan Buyu.', en: 'Leisurely cycling while enjoying the fresh countryside air of Bintan Buyu.' } },
+                    { id: 'a8', cat: 'relax', section: 'Leisure & Family', name: 'Bonfire & Stargazing', price: null, desc: { id: 'Suasana hangat di malam hari di bawah langit berbintang kawasan perbukitan.', en: 'A cozy night atmosphere under the starry sky in the highland area.' } },
+                ]
+            }
+        };
+
+        // ==================== STATE ====================
+        let currentLang = 'id';
+        let currentSection = 'cafe';
+        let currentCategory = 'all';
+        let orderNotes = {}; // { itemId: { item, qty } }
+
+        // ==================== HELPER FUNCTIONS ====================
+        function formatRupiah(num) {
+            if (!num) return null;
+            return 'IDR ' + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        }
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            const idBtn = document.getElementById('lang-btn-id');
+            const enBtn = document.getElementById('lang-btn-en');
+            const pill = document.getElementById('lang-pill');
+
+            if (lang === 'id') {
+                idBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-medium transition-all bg-gold-400 text-forest-950';
+                enBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-medium transition-all text-stone-300 hover:text-white';
+                pill.textContent = 'ID';
+                document.getElementById('lbl-select-menu').textContent = 'Pilih Menu';
+                document.getElementById('desc-cafe').textContent = 'Steak, pasta, pizza, kopi, mocktail & bar';
+                document.getElementById('desc-breakfast').textContent = 'Hidangan pagi Indonesia & Western';
+                document.getElementById('desc-activity').textContent = 'Panduan aktivitas & pengalaman di deBintan';
+                document.getElementById('lbl-home-footer').textContent = 'Buka Setiap Hari 10:00 – 22:00 • Harga belum termasuk pajak & service';
+                document.getElementById('search-input').placeholder = 'Cari menu, bahan, atau minuman...';
+                document.getElementById('lbl-show-note').textContent = 'Lihat Catatan untuk Waiter';
+            } else {
+                enBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-medium transition-all bg-gold-400 text-forest-950';
+                idBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-medium transition-all text-stone-300 hover:text-white';
+                pill.textContent = 'EN';
+                document.getElementById('lbl-select-menu').textContent = 'Select Menu';
+                document.getElementById('desc-cafe').textContent = 'Steak, pasta, pizza, coffee, mocktails & bar';
+                document.getElementById('desc-breakfast').textContent = 'Indonesian & Western morning dishes';
+                document.getElementById('desc-activity').textContent = 'Activity guide & experiences at deBintan';
+                document.getElementById('lbl-home-footer').textContent = 'Open Daily 10:00 – 22:00 • All prices exclude tax & service';
+                document.getElementById('search-input').placeholder = 'Search dishes, drinks, or ingredients...';
+                document.getElementById('lbl-show-note').textContent = 'View Note for Waiter';
+            }
+
+            if (!document.getElementById('view-menu').classList.contains('hidden')) {
+                document.getElementById('menu-subtitle').textContent = MENU_DATA[currentSection].subtitle[currentLang];
+                renderCategories();
+                renderMenuItems();
+            }
+        }
+
+        function toggleLanguage() {
+            setLanguage(currentLang === 'id' ? 'en' : 'id');
+        }
+
+        function goHome() {
+            document.getElementById('view-home').classList.remove('hidden');
+            document.getElementById('view-menu').classList.add('hidden');
+            document.getElementById('view-menu').classList.remove('flex');
+        }
+
+        function openSection(section) {
+            document.getElementById('view-home').classList.add('hidden');
+
+            currentSection = section;
+            currentCategory = 'all';
+            document.getElementById('search-input').value = '';
+
+            const data = MENU_DATA[section];
+            document.getElementById('menu-title').textContent = data.title;
+            document.getElementById('menu-subtitle').textContent = data.subtitle[currentLang];
+
+            const menuView = document.getElementById('view-menu');
+            menuView.classList.remove('hidden', 'bg-theme-cafe', 'bg-theme-breakfast', 'bg-theme-activity');
+            menuView.classList.add('flex', `bg-theme-${section}`);
+
+            renderCategories();
+            renderMenuItems();
+            updateNoteBar();
+            lucide.createIcons();
+        }
+
+        function selectCategory(catId) {
+            currentCategory = catId;
+            renderCategories();
+            renderMenuItems();
+        }
+
+        function renderCategories() {
+            const container = document.getElementById('category-tabs');
+            const cats = MENU_DATA[currentSection].categories;
+            container.innerHTML = cats.map(c => {
+                const active = c.id === currentCategory;
+                return `
+                    <button onclick="selectCategory('${c.id}')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${
+                        active 
+                            ? 'bg-gold-400 text-forest-950 font-semibold shadow-sm' 
+                            : 'bg-forest-800 text-stone-300 border border-forest-700 hover:border-gold-400/40'
+                    }">
+                        ${c.label[currentLang]}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderMenuItems() {
+            const container = document.getElementById('menu-content');
+            const query = document.getElementById('search-input').value.trim().toLowerCase();
+            const items = MENU_DATA[currentSection].items;
+
+            // Filter by category and search query
+            const filtered = items.filter(item => {
+                const matchesCat = currentCategory === 'all' || item.cat === currentCategory;
+                const descText = typeof item.desc === 'object' ? (item.desc.id + ' ' + item.desc.en) : (item.desc || '');
+                const matchesQuery = !query || item.name.toLowerCase().includes(query) || descText.toLowerCase().includes(query) || item.section.toLowerCase().includes(query);
+                return matchesCat && matchesQuery;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12">
+                        <p class="text-sm text-stone-400">Menu tidak ditemukan.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Group items by section
+            const groups = {};
+            filtered.forEach(item => {
+                if (!groups[item.section]) groups[item.section] = [];
+                groups[item.section].push(item);
+            });
+
+            let html = '';
+            Object.keys(groups).forEach(sectionName => {
+                const groupItems = groups[sectionName];
+                const noteText = groupItems.find(i => i.note)?.note || '';
+
+                html += `
+                    <section>
+                        <div class="flex items-baseline justify-between mb-2.5 px-0.5">
+                            <h3 class="font-serif text-base font-medium text-white">${sectionName}</h3>
+                            <span class="text-[10px] text-stone-400">${groupItems.length} items</span>
+                        </div>
+                        ${noteText ? `
+                            <div class="mb-2.5 px-3 py-2 rounded-xl bg-forest-800/70 border border-gold-400/20 text-[11px] text-gold-300/90">
+                                ${noteText}
+                            </div>
+                        ` : ''}
+                        <div class="grid grid-cols-2 gap-3">
+                            ${groupItems.map(item => {
+                                const qty = orderNotes[item.id]?.qty || 0;
+                                const desc = typeof item.desc === 'object' ? item.desc[currentLang] : item.desc;
+                                const priceStr = formatRupiah(item.price);
+                                return `
+                                    <div class="glass-card rounded-2xl overflow-hidden flex flex-col transition-all ${item.badge ? 'border-gold-400/40 bg-forest-800/90' : ''}">
+                                        <!-- Photo Frame (Full width top) -->
+                                        <div class="w-full aspect-[4/3] photo-frame relative flex items-center justify-center overflow-hidden">
+                                            ${item.badge ? `
+                                                <span class="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-full text-[9px] font-bold tracking-wider uppercase backdrop-blur-sm ${
+                                                    item.badge === 'PROMO' 
+                                                        ? 'bg-sunset-500/90 text-white' 
+                                                        : 'bg-gold-400/90 text-forest-950'
+                                                }">${item.badge}</span>
+                                            ` : ''}
+                                            ${item.image ? `
+                                                <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover" onerror="this.style.display='none'">
+                                            ` : `
+                                                <div class="flex flex-col items-center justify-center text-gold-400/45 gap-1">
+                                                    <i data-lucide="${currentSection === 'activity' ? 'image' : 'camera'}" class="w-5 h-5"></i>
+                                                    <span class="text-[9px] uppercase tracking-wider font-medium">Foto</span>
+                                                </div>
+                                            `}
+                                        </div>
+
+                                        <!-- Content: Name, Desc, Price & Button below photo -->
+                                        <div class="p-3 flex-1 flex flex-col justify-between gap-2.5">
+                                            <div>
+                                                <h4 class="text-xs font-semibold text-white leading-snug line-clamp-2">${item.name}</h4>
+                                                ${desc ? `<p class="text-[10px] text-stone-300/75 mt-1 leading-relaxed line-clamp-2">${desc}</p>` : ''}
+                                            </div>
+                                            <div class="flex items-center justify-between gap-1 pt-2 border-t border-forest-700/60 mt-auto">
+                                                ${priceStr ? `<span class="text-[11px] font-semibold text-gold-300 whitespace-nowrap">${priceStr}</span>` : `<span class="text-[9px] text-stone-400 uppercase tracking-wider">${currentSection === 'activity' ? 'Info' : 'Included'}</span>`}
+                                                
+                                                <!-- Add/Qty Control for Waiter Note -->
+                                                ${qty === 0 ? `
+                                                    <button onclick="updateNote('${item.id}', 1)" aria-label="Tambah ke catatan" class="w-6 h-6 rounded-full bg-forest-700 hover:bg-gold-400 text-gold-300 hover:text-forest-950 border border-gold-400/30 flex items-center justify-center transition active:scale-90 shrink-0">
+                                                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                                    </button>
+                                                ` : `
+                                                    <div class="flex items-center gap-1 bg-forest-950/90 border border-gold-400/40 rounded-full p-0.5 shrink-0">
+                                                        <button onclick="updateNote('${item.id}', -1)" class="w-5 h-5 rounded-full bg-forest-800 text-stone-200 flex items-center justify-center active:scale-90">
+                                                            <i data-lucide="minus" class="w-2.5 h-2.5"></i>
+                                                        </button>
+                                                        <span class="text-[10px] font-semibold text-gold-300 min-w-[12px] text-center">${qty}</span>
+                                                        <button onclick="updateNote('${item.id}', 1)" class="w-5 h-5 rounded-full bg-gold-400 text-forest-950 flex items-center justify-center active:scale-90">
+                                                            <i data-lucide="plus" class="w-2.5 h-2.5"></i>
+                                                        </button>
+                                                    </div>
+                                                `}
+                                            </div>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </section>
+                `;
+            });
+
+            container.innerHTML = html;
+            lucide.createIcons();
+        }
+
+        // ==================== WAITER NOTE LOGIC ====================
+        function findItemById(id) {
+            for (const sec of ['cafe', 'breakfast', 'activity']) {
+                const found = MENU_DATA[sec].items.find(i => i.id === id);
+                if (found) return found;
+            }
+            return null;
+        }
+
+        function updateNote(itemId, delta) {
+            const item = findItemById(itemId);
+            if (!item) return;
+
+            const currentQty = orderNotes[itemId]?.qty || 0;
+            const nextQty = currentQty + delta;
+
+            if (nextQty <= 0) {
+                delete orderNotes[itemId];
+            } else {
+                orderNotes[itemId] = { item, qty: nextQty };
+            }
+
+            renderMenuItems();
+            updateNoteBar();
+            if (!document.getElementById('note-modal').classList.contains('hidden')) {
+                renderNoteModal();
+            }
+        }
+
+        function updateNoteBar() {
+            const totalQty = Object.values(orderNotes).reduce((sum, entry) => sum + entry.qty, 0);
+            const bar = document.getElementById('note-bar');
+            const helper = document.getElementById('empty-footer-bar');
+
+            if (totalQty > 0) {
+                document.getElementById('note-count').textContent = totalQty;
+                bar.classList.remove('hidden');
+                helper.classList.add('hidden');
+            } else {
+                bar.classList.add('hidden');
+                helper.classList.remove('hidden');
+            }
+        }
+
+        function openNoteModal() {
+            renderNoteModal();
+            document.getElementById('note-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeNoteModal() {
+            document.getElementById('note-modal').classList.add('hidden');
+        }
+
+        function clearNotes() {
+            orderNotes = {};
+            updateNoteBar();
+            renderMenuItems();
+            closeNoteModal();
+        }
+
+        function renderNoteModal() {
+            const list = document.getElementById('note-items-list');
+            const entries = Object.values(orderNotes);
+            let total = 0;
+
+            if (entries.length === 0) {
+                list.innerHTML = `<p class="text-center text-xs text-stone-400 py-8">Belum ada item yang dicatat.</p>`;
+                document.getElementById('note-total-price').textContent = 'IDR 0';
+                return;
+            }
+
+            list.innerHTML = entries.map(({ item, qty }) => {
+                if (item.price) total += item.price * qty;
+                return `
+                    <div class="flex items-center justify-between gap-3 bg-forest-800/80 border border-forest-700 rounded-xl p-3">
+                        <div class="min-w-0 flex-1">
+                            <p class="text-xs font-medium text-white truncate">${item.name}</p>
+                            <p class="text-[11px] text-gold-300 mt-0.5">${item.price ? formatRupiah(item.price * qty) : 'Breakfast Included'}</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 bg-forest-950 rounded-full p-0.5 border border-forest-700">
+                            <button onclick="updateNote('${item.id}', -1)" class="w-6 h-6 rounded-full bg-forest-800 text-stone-200 flex items-center justify-center">
+                                <i data-lucide="minus" class="w-3 h-3"></i>
+                            </button>
+                            <span class="text-xs font-semibold text-gold-300 min-w-[16px] text-center">${qty}</span>
+                            <button onclick="updateNote('${item.id}', 1)" class="w-6 h-6 rounded-full bg-gold-400 text-forest-950 flex items-center justify-center">
+                                <i data-lucide="plus" class="w-3 h-3"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('note-total-price').textContent = formatRupiah(total) || 'IDR 0';
+            lucide.createIcons();
+        }
+
+        // Initialize Lucide icons on load
+        window.onload = function() {
+            lucide.createIcons();
+        };
+    </script>
+</body>
+</html>
